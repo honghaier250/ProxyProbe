@@ -1,0 +1,49 @@
+# ProxyProbe 完整配置文件示例
+
+# 自动发现配置 (从公开列表抓取潜在代理)
+discovery:
+  timeout: "10s"                      # 抓取每个来源的超时时间
+  sources:
+    - name: "github-raw-http"
+      url: "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt"
+    - name: "github-raw-socks5"
+      url: "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt"
+
+# 扫描目标列表 (支持 IP 或 CIDR)
+targets:
+  - 192.168.1.0/24
+  - 10.0.0.1
+
+# 排除目标列表 (支持 IP 或 CIDR)
+exclude_targets:
+  - 192.168.1.1
+  - 192.168.1.100
+
+# 扫描端口 (支持单个端口、逗号分隔、范围。默认为 Top 1000)
+# 例如: "80,443,8080-8090"
+# 使用 "-" 表示全端口 (1-65535)
+ports: "80,8080,3128,1080"
+
+# 扫描模式
+fast_mode: false   # 快速模式：高并发，无延迟
+slow_mode: true    # 慢速模式：启用随机化、频率限制和抖动，提高隐蔽性
+
+# 频率限制与隐蔽性
+rate_limit: 100    # 全局速率限制 (每秒数据包数 PPS)
+jitter: 500        # 慢速模式下的最大随机抖动延迟 (毫秒)
+concurrency: 100   # 并发工作线程数
+
+# 代理验证配置
+verify_url: "https://www.google.com"  # 验证代理时请求的 URL
+verify_status: 200                    # 期望的 HTTP 状态码
+verify_regex: "Google"                # 响应体中必须匹配的正则字符串
+verify_timeout: "5s"                  # 验证超时时间 (例如: 5s, 10m)
+
+# 输出配置
+output_file: "results.txt"             # 结果保存路径
+json_output: false                    # 是否以 JSON 格式输出
+verbose: true                         # 是否显示详细运行日志
+
+# 守护进程与监控配置
+daemon_mode: false                    # 是否以后台守护进程模式运行，持续监控代理健康状态
+monitor_interval: "1m"                # 健康监控的检查间隔时间
